@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Greece &amp; Italy — October 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --athens:  #c8963e;
+  --crete:   #2a8a6a;
+  --catania: #c87530;
+  --rome:    #6b5bb5;
+  --bg:      #f7f6f3;
+  --card:    #ffffff;
+  --ink:     #181816;
+  --muted:   #6b6b68;
+  --rule:    #e8e6e0;
+  --radius:  10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lato', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; width: 100%; }
+
+/* ── COVER ──────────────────────────────────── */
+.cover {
+  position: relative;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.45);
+}
+.cover-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+  padding: 2rem 1.5rem;
+  max-width: 600px;
+}
+.eyebrow {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 0.8rem;
+}
+.cover-inner h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.8rem, 9vw, 5.2rem);
+  line-height: 1.05;
+  margin-bottom: 0.5rem;
+}
+.cover-sub {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.8vw, 1.3rem);
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 1.8rem;
+}
+.cover-names {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  line-height: 2;
+}
+.scroll-hint {
+  position: absolute;
+  bottom: 1.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: rgba(255,255,255,0.35);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  animation: nudge 2.4s ease-in-out infinite;
+}
+@keyframes nudge {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(5px); }
+}
+
+/* ── TOP HINT ───────────────────────────────── */
+.use-hint {
+  background: #fff;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.6rem 1.5rem;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* ── STICKY NAV ─────────────────────────────── */
+.city-nav {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: var(--ink);
+  display: flex;
+}
+.city-nav a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  height: 48px;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  transition: background 0.2s, color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.city-nav a:last-child { border-right: none; }
+.city-nav a[data-city="athens"]:hover,
+.city-nav a[data-city="athens"].active  { background: var(--athens);  color: #fff; }
+.city-nav a[data-city="crete"]:hover,
+.city-nav a[data-city="crete"].active   { background: var(--crete);   color: #fff; }
+.city-nav a[data-city="catania"]:hover,
+.city-nav a[data-city="catania"].active { background: var(--catania); color: #fff; }
+.city-nav a[data-city="rome"]:hover,
+.city-nav a[data-city="rome"].active    { background: var(--rome);    color: #fff; }
+
+/* ── CITY SECTION ───────────────────────────── */
+.city { border-bottom: 8px solid var(--bg); }
+
+/* City header: gradient block — no photo, no duplicates */
+.city-header {
+  padding: 2.8rem 1.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.athens  .city-header { background: linear-gradient(150deg, #d4a448 0%, #9a6a22 100%); }
+.crete   .city-header { background: linear-gradient(150deg, #33a07a 0%, #186850 100%); }
+.catania .city-header { background: linear-gradient(150deg, #d48042 0%, #9e5018 100%); }
+.rome    .city-header { background: linear-gradient(150deg, #7c6bc5 0%, #483990 100%); }
+
+.city-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+.city-num {
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 0.35rem;
+  position: relative;
+  z-index: 1;
+}
+.city-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.4rem, 7vw, 3.8rem);
+  color: #fff;
+  line-height: 1.04;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+.city-dates-line {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.6);
+  margin-top: 0.45rem;
+  letter-spacing: 0.04em;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── BODY WRAPPER ───────────────────────────── */
+.city-body {
+  padding: 0 1.5rem;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* ── MOOD ───────────────────────────────────── */
+.mood {
+  padding: 1.8rem 0 1.4rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.5rem;
+}
+.mood p {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 2vw, 1.12rem);
+  line-height: 1.78;
+  color: #3c3c38;
+}
+
+/* ── CALLOUT ────────────────────────────────── */
+.callout {
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.77rem;
+  line-height: 1.6;
+  border-left: 3px solid;
+  margin-bottom: 1.8rem;
+}
+.athens  .callout { background: #fdf5e5; border-color: var(--athens);  color: #7a4e10; }
+.crete   .callout { background: #e7f6f0; border-color: var(--crete);   color: #1a5a40; }
+.catania .callout { background: #fdf5e0; border-color: var(--catania); color: #7a4410; }
+.rome    .callout { background: #f0edf9; border-color: var(--rome);    color: #3c2e80; }
+.callout strong:first-child {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+/* ── SECTION LABEL ──────────────────────────── */
+.sec-label {
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.sec-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+/* ── CARD GRID ──────────────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 1.8rem;
+}
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.card:hover { box-shadow: 0 3px 12px rgba(0,0,0,0.07); }
+
+.card-img {
+  height: 150px;
+  object-fit: cover;
+  width: 100%;
+}
+.card-body { padding: 0.8rem 0.9rem 0.9rem; }
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+.card-name {
+  font-weight: 700;
+  font-size: 0.83rem;
+  line-height: 1.3;
+  flex: 1;
+}
+.check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  color: transparent;
+  transition: all 0.15s;
+  margin-top: 1px;
+}
+.card-desc {
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 0.55rem;
+}
+.card-tag {
+  display: inline-block;
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 20px;
+}
+
+/* Card on-state per city */
+.athens  .card.on { border-color: var(--athens);  background: #fdf9ef; }
+.crete   .card.on { border-color: var(--crete);   background: #eef9f4; }
+.catania .card.on { border-color: var(--catania); background: #fdf8ee; }
+.rome    .card.on { border-color: var(--rome);    background: #f3f0fc; }
+
+.athens  .card.on .check { border-color: var(--athens);  background: var(--athens);  color: #fff; }
+.crete   .card.on .check { border-color: var(--crete);   background: var(--crete);   color: #fff; }
+.catania .card.on .check { border-color: var(--catania); background: var(--catania); color: #fff; }
+.rome    .card.on .check { border-color: var(--rome);    background: var(--rome);    color: #fff; }
+
+.athens  .card-tag { background: #f5e8cc; color: #9a6a22; }
+.crete   .card-tag { background: #c8ece0; color: #186850; }
+.catania .card-tag { background: #f5e8cc; color: #9e5018; }
+.rome    .card-tag { background: #ddd8f4; color: #483990; }
+
+/* ── DON'T MISS ─────────────────────────────── */
+.dont-miss {
+  border-radius: var(--radius);
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 2.2rem;
+}
+.athens  .dont-miss { background: #2a2010; }
+.crete   .dont-miss { background: #0c2c20; }
+.catania .dont-miss { background: #1c180a; }
+.rome    .dont-miss { background: #181428; }
+
+.dm-label {
+  font-size: 0.56rem;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 0.5rem;
+}
+.dont-miss p {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 0.93rem;
+  color: rgba(255,255,255,0.86);
+  line-height: 1.68;
+}
+
+/* ── FOOTER ─────────────────────────────────── */
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  padding: 2.8rem 1.5rem 2.2rem;
+  font-size: 0.73rem;
+  line-height: 1.9;
+}
+footer .f-title {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.82);
+  margin-bottom: 0.6rem;
+}
+.f-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0.6rem 0 1rem;
+}
+.f-dot-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.68rem; }
+.f-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.f-names { font-size: 0.65rem; color: rgba(255,255,255,0.35); letter-spacing: 0.05em; line-height: 2.2; }
+
+/* ── DESKTOP TWEAKS ─────────────────────────── */
+@media (min-width: 680px) {
+  .city-header  { padding: 3.5rem 2.5rem 2.5rem; }
+  .city-body    { padding: 0 2.5rem; }
+  .mood         { padding: 2.2rem 0 1.6rem; }
+  .card-img     { height: 170px; }
+  .card-body    { padding: 0.9rem 1rem 1rem; }
+  .card-name    { font-size: 0.88rem; }
+  .card-desc    { font-size: 0.77rem; }
+}
+
+/* ── MOBILE ─────────────────────────────────── */
+@media (max-width: 679px) {
+  .card-grid  { grid-template-columns: 1fr; gap: 9px; }
+  .card       { display: flex; align-items: stretch; }
+  .card-img   { width: 112px; min-height: 110px; height: auto; flex-shrink: 0; object-fit: cover; }
+  .card-body  { padding: 0.75rem 0.85rem; flex: 1; min-width: 0; }
+  .card-desc  {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .city-header   { padding: 2rem 1.2rem 1.6rem; }
+  .city-body     { padding: 0 1.1rem; }
+  .mood          { padding: 1.4rem 0 1rem; }
+  .mood p        { font-size: 0.93rem; }
+  .city-nav a    { height: 50px; font-size: 0.65rem; letter-spacing: 0.06em; }
+  .dont-miss     { margin-bottom: 1.6rem; }
+  .f-dots        { gap: 0.3rem 1rem; }
+}
+
+/* ── PRINT ──────────────────────────────────── */
+@media print {
+  .city-nav, .use-hint, .scroll-hint { display: none; }
+  .cover { height: auto; page-break-after: always; min-height: unset; }
+  .cover-bg { position: relative; height: 260px; }
+  .card { display: block !important; }
+  .card-img { width: 100% !important; height: 130px !important; }
+  .card-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── TIER DINING CARDS ───────────────────────── */
+.card-tag.tier-street { background: #e8f5e9 !important; color: #2e7d32 !important; }
+.card-tag.tier-mid    { background: #fff8e1 !important; color: #c04a00 !important; }
+.card-tag.tier-high   { background: #f3e5f5 !important; color: #6a1b9a !important; }
+.tier-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 1.8rem;
+}
+@media (max-width: 679px) {
+  .tier-grid { grid-template-columns: 1fr; }
+  .tier-grid .card-img { width: 112px; min-height: 110px; height: auto; flex-shrink: 0; }
+  .tier-grid .card { display: flex; align-items: stretch; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── COVER ──────────────────────────────── -->
+<section class="cover" id="top">
+  <img class="cover-bg"
+       src="https://images.pexels.com/photos/3264723/pexels-photo-3264723.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop"
+       alt="Mediterranean">
+  <div class="cover-inner">
+    <p class="eyebrow">A Private Travel Guide · October 2026</p>
+    <h1>Greece &amp; Italy</h1>
+    <p class="cover-sub">Athens · Crete · Catania · Rome</p>
+    <div class="cover-names">
+      Anthony Estacio<br>
+      Maria Liza Estacio<br>
+      Emelita Baldonado<br>
+      Milagros Cruz
+    </div>
+  </div>
+  <div class="scroll-hint">↓ scroll</div>
+</section>
+
+<div class="use-hint">Tap any item to mark it as a must-do — then screenshot your picks.</div>
+
+<nav class="city-nav" aria-label="Jump to city">
+  <a href="#athens"  data-city="athens">Athens</a>
+  <a href="#crete"   data-city="crete">Crete</a>
+  <a href="#catania" data-city="catania">Catania</a>
+  <a href="#rome"    data-city="rome">Rome</a>
+</nav>
+
+
+<!-- ═══════════════════════════════
+     01 · ATHENS
+═══════════════════════════════ -->
+<section class="city athens" id="athens">
+  <div class="city-header">
+    <p class="city-num">01 of 04</p>
+    <h2 class="city-title">Athens</h2>
+    <p class="city-dates-line">Oct 9 – 12 &nbsp;·&nbsp; 3 nights &nbsp;·&nbsp; Arrive YYZ → ATH via AMS (fly Oct 8)</p>
+  </div>
+
+  <div class="city-body">
+    <div class="mood">
+      <p>Athens has stopped apologising for itself. There are rooftop bars with Acropolis views, market tavernas that feed you like family, and a modern art scene that will surprise you. Two days isn't much, but it's enough to understand why people keep coming back. Arrive jet-lagged, leave enchanted.</p>
+    </div>
+
+    <div class="callout" role="note">
+      <strong>📅 Book before you go</strong>
+      Acropolis timed-entry tickets sell out weeks ahead — book Saturday morning Oct 10 at <strong>etickets.tap.gr</strong>. Go at 8am before the heat and crowds arrive.
+    </div>
+
+    <p class="sec-label">Eat &amp; Drink</p>
+    <div class="tier-grid" role="list">
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://images.pexels.com/photos/7282786/pexels-photo-7282786.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Athens street food">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Monastiraki — Street Level</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Thanasis and Kostas face off across Monastiraki Square — the oldest souvlaki rivalry in Athens. Pork skewer in warm pita with lemon, €3.50. Loukoumades with honey at Krinos for breakfast. No decisions needed, just queue.</p>
+          <span class="card-tag tier-street">🍡 Street Bites · €3–12</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/1543443/pexels-photo-1543443.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Athens meze dinner">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Tzitzikas kai Mermingas</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Mitropoleos 12, Psiri. Classic Athenian meze in a buzzing tiled room — taramosalata, grilled feta with honey, keftedes, calamari, a dozen small plates. Retsina by the carafe. Exactly what Athens should feel like at dinner.</p>
+          <span class="card-tag tier-mid">🪑 Local Favourite · €20–40</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/30469688/pexels-photo-30469688.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Athens fine dining">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Spondi — 2 Michelin Stars</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">The finest table in Athens, consistently. Tasting menus of Mediterranean-influenced cuisine in a beautiful garden courtyard in Pagrati. Reserve weeks in advance. This is the meal you will still be talking about at Christmas.</p>
+          <span class="card-tag tier-high">✨ Special Occasion · €100–160</span>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="sec-label">See &amp; Do</p>
+    <div class="card-grid" role="list">
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://images.pexels.com/photos/772698/pexels-photo-772698.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="The Acropolis">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">The Acropolis</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Go early. The Parthenon at first light, limestone glowing gold, is one of the most powerful things you will ever see. Book timed-entry in advance.</p>
+          <span class="card-tag">Ancient · Book Ahead</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/16088322/pexels-photo-16088322.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Temple of Hephaestus">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Ancient Agora &amp; Hephaestus</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">One of the best-preserved temples in the ancient world, with far fewer crowds than the Acropolis. Wander the agora at your own pace.</p>
+          <span class="card-tag">Ancient · Uncrowded</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/26747459/pexels-photo-26747459.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Acropolis Museum">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Acropolis Museum</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">One of Europe's finest modern museums. The original Parthenon friezes are here. The ones the British Museum holds are conspicuously absent.</p>
+          <span class="card-tag">Museum · World-Class</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/4388164/pexels-photo-4388164.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Monastiraki">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Monastiraki &amp; Flea Market</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Sunday mornings the market spills into the streets — coins, leather, vintage cameras. The square sits at the foot of the Acropolis and never stops buzzing.</p>
+          <span class="card-tag">Market · Sunday</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="dont-miss">
+      <p class="dm-label">Don't Miss</p>
+      <p>Walk up Filopappou Hill at dusk. Free, five minutes from the Acropolis, and the best view of Athens going gold. Buy wine from a corner shop first. This is the moment you will describe for years.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════
+     02 · CRETE
+═══════════════════════════════ -->
+<section class="city crete" id="crete">
+  <div class="city-header">
+    <p class="city-num">02 of 04</p>
+    <h2 class="city-title">Crete &mdash; Chania</h2>
+    <p class="city-dates-line">Oct 12 – 14 &nbsp;·&nbsp; 2 nights &nbsp;·&nbsp; Fly ATH → CHQ &nbsp;·&nbsp; Depart from HER</p>
+  </div>
+
+  <div class="city-body">
+    <div class="mood">
+      <p>Crete in October is a different island entirely. The summer circus has packed up, leaving genuine warmth — farmers selling honey roadside, kafeneions full of backgammon, a sea still warm enough to swim in. Chania is the most beautiful town in Greece. That is not hyperbole.</p>
+    </div>
+
+    <div class="callout" role="note">
+      <strong>🌿 Where to stay</strong>
+      Consider <strong>Samonas Traditional Villas</strong> (25km from Chania) — stone houses, olive groves, a taverna on site. Authentically Cretan and bookable on Booking.com with no minimum stay.
+    </div>
+
+    <p class="sec-label">Eat &amp; Drink</p>
+    <div class="tier-grid" role="list">
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/3590401/pexels-photo-3590401.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Crete street food">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Bougatsa &amp; Market Bites</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Start every morning at Iordanis (Apokoronou 24, Chania) for bougatsa — flaky pastry filled with warm cream, dusted in cinnamon and icing sugar. Order dakos as a snack from any market stall. Both under €4. This is how October mornings should start.</p>
+          <span class="card-tag tier-street">🍡 Street Bites · €3–12</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/7364105/pexels-photo-7364105.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Crete taverna dinner">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Splantzia Quarter Taverna</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">The Splantzia neighbourhood holds Chania's best local tavernas — sit outside, order lamb stifado (braised with wine and cinnamon), grilled octopus, fresh horta. Wine by the carafe. Raki appears uninvited at the end. Accept it.</p>
+          <span class="card-tag tier-mid">🪑 Local Favourite · €15–35</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Crete fine dining">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Portes Restaurant, Chania</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Porta Sabbionara in the Venetian walls, a converted gunpowder store with stone arches and candlelight. Creative Cretan cuisine — house-cured charcuterie, local cheese, slow-cooked lamb with herbs. One of the most beautiful dining rooms in Greece. Book ahead.</p>
+          <span class="card-tag tier-high">✨ Special Occasion · €50–90</span>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="sec-label">See &amp; Do</p>
+    <div class="card-grid" role="list">
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://images.pexels.com/photos/30439371/pexels-photo-30439371.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Chania harbour">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Chania Venetian Harbour</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Walk the full breakwater at dusk. The lighthouse has guided ships home since the 16th century. One of the most beautiful harbours in Europe.</p>
+          <span class="card-tag">Evening Walk · Essential</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://images.pexels.com/photos/30002088/pexels-photo-30002088.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Elafonisi beach">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Elafonisi Beach</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Genuinely pink sand from crushed coral. Shallow, warm in October. The drive through the White Mountains to get there is half the point.</p>
+          <span class="card-tag">Beach · Day Trip</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/27588072/pexels-photo-27588072.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Chania market">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Chania Municipal Market</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">A cross-shaped covered market built in 1913 — honey, herbs, leather sandals, and the most photogenic cheese counter you will ever see.</p>
+          <span class="card-tag">Market · Morning</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/28385058/pexels-photo-28385058.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Samaria Gorge">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Samaria Gorge</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">16km through Europe's longest gorge, walls 600m high. A full-day commitment. Serious shoes required. You earn your raki that evening.</p>
+          <span class="card-tag">Hiking · Full Day</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="dont-miss">
+      <p class="dm-label">Don't Miss</p>
+      <p>Sit in the Splantzia quarter in the afternoon. Order a coffee, watch cats move between doorways, listen to the bells from the Ottoman minaret. This is the part of Greece that time forgot. You will want to move here.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════
+     03 · CATANIA
+═══════════════════════════════ -->
+<section class="city catania" id="catania">
+  <div class="city-header">
+    <p class="city-num">03 of 04</p>
+    <h2 class="city-title">Catania &amp; Sicily</h2>
+    <p class="city-dates-line">Oct 14 – 16 &nbsp;·&nbsp; 2 nights &nbsp;·&nbsp; Fly HER → CTA FR3627 &nbsp;·&nbsp; Car from airport</p>
+  </div>
+
+  <div class="city-body">
+    <div class="mood">
+      <p>Two nights, one full day — Sicily on a sprint. But Catania rewards brevity too. The Baroque city of black lava and white limestone, rebuilt from the 1693 earthquake in defiance of the volcano overhead, packs everything within walking distance. Arrive Oct 14 evening, wake up Oct 15 in the vineyards, spend your one day exactly right.</p>
+    </div>
+
+    <div class="callout" role="note">
+      <strong>🚗 The plan — Etna Wine Agriturismo</strong>
+      Collect car at CTA airport, drive 1hr 15min north to <strong>Etna Wine Agriturismo</strong>, Castiglione di Sicilia — October harvest season, Nerello Mascalese vines, historic wine cellar. Oct 15: morning walk through the vendemmia, afternoon drive to Taormina (45 min). Oct 16: leave by 10:30 to reach CTA for 15:40 flight.
+    </div>
+
+    <p class="sec-label">Eat &amp; Drink</p>
+    <div class="tier-grid" role="list">
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/8956671/pexels-photo-8956671.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Arancini and granita">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Savia — The Catania Classic</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Via Etnea 302. The arancino institution since 1897 — saffron rice balls filled with ragù, fried gold, served on white paper. Pair with pistachio granita and a brioche col tuppo for breakfast. In Catania it is spelled arancino, not arancina. This is non-negotiable.</p>
+          <span class="card-tag tier-street">🍡 Street Bites · €3–10</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/1438672/pexels-photo-1438672.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Pasta alla Norma">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Trattoria Il Cantuccio</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Via Michele Rapisardi 4. A no-frills Catania trattoria beloved by locals — pasta alla Norma (rigatoni, aubergine, salted ricotta, named after Bellini's opera), fresh swordfish, local Etna DOC red by the carafe. The kind of lunch that stretches to three hours.</p>
+          <span class="card-tag tier-mid">🪑 Local Favourite · €20–45</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/30882978/pexels-photo-30882978.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Catania fine dining">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Osteria Antica Marina</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Via Pardo 29 — steps from La Pescheria, serving the same fish that was on ice an hour earlier. Raw sea urchin, spaghetti all'aragosta, mixed grilled catch. Catania's most celebrated seafood table. Book days ahead. This is the special occasion dinner for your one night out.</p>
+          <span class="card-tag tier-high">✨ Special Occasion · €60–120</span>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="sec-label">See &amp; Do</p>
+    <div class="card-grid" role="list">
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/12387875/pexels-photo-12387875.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Piazza del Duomo Catania">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Piazza del Duomo</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">The black lava elephant on a Baroque fountain in the most beautiful square in Sicily. Coffee at the surrounding bars. Visit the Pescheria fish market behind it before 9am — swordfish, tuna, sea urchins arranged on ice with theatrical flair.</p>
+          <span class="card-tag">Landmark · Morning</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://images.pexels.com/photos/33618207/pexels-photo-33618207.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Taormina">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Taormina &amp; Greek Theatre</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">45 min from the agriturismo. A clifftop town that stopped travellers dead since the Grand Tour. The 3rd-century amphitheatre frames Etna and the sea in one perfect view. Go afternoon — the light is extraordinary and the morning crowds have thinned.</p>
+          <span class="card-tag">Day Trip · Views</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/45209/pexels-photo-45209.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Etna Wine Agriturismo vendemmia">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Vendemmia at the Agriturismo</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">October is harvest season. Walk the Nerello Mascalese vines in the morning, watch grapes come in from the slopes, taste from the barrel in the historic cellar. This is the experience you came to Sicily for — and you don't have to go anywhere to have it.</p>
+          <span class="card-tag">Harvest · On-site</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/9069745/pexels-photo-9069745.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Mount Etna">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Mount Etna — Crater Road</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">From Castiglione you are already on Etna's north slope. Drive the crater road through lava fields and pistachio groves — stop at a farm shop, buy honey and pistachios from Bronte. The landscape is lunar. The volcano is active. That is part of the experience.</p>
+          <span class="card-tag">Volcano · Drive</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="dont-miss">
+      <p class="dm-label">Don't Miss</p>
+      <p>Wake up early on Oct 15 before the Taormina drive. Walk to the edge of the agriturismo property while the harvest workers arrive. There will be mist on Etna's upper slopes, dew on the vines, and the smell of crushed grapes on cool autumn air. Pour yourself a glass of the estate white. This is not a bad way to spend a Tuesday morning in October.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════
+     04 · ROME
+═══════════════════════════════ -->
+<section class="city rome" id="rome">
+  <div class="city-header">
+    <p class="city-num">04 of 04</p>
+    <h2 class="city-title">Rome</h2>
+    <p class="city-dates-line">Oct 16 – 19 &nbsp;·&nbsp; 3 nights &nbsp;·&nbsp; Fly CTA → FCO FR4871</p>
+  </div>
+
+  <div class="city-body">
+    <div class="mood">
+      <p>Rome doesn't reward rushing and doesn't apologise for its scale. Three days is enough to scratch the surface — the Forum at dusk, the Pantheon without a queue, a Sunday morning in Trastevere with nowhere to be. Walk further than you planned, stop when something catches you, eat well at every opportunity.</p>
+    </div>
+
+    <div class="callout" role="note">
+      <strong>📅 Book these in advance</strong>
+      <strong>Colosseum + Forum</strong> — Saturday Oct 17 at <em>coopculture.it</em>. &nbsp;<strong>Vatican + Sistine Chapel</strong> — Sunday Oct 18 at <em>museivaticani.va</em>. Both require timed entry and sell out early.
+    </div>
+
+    <p class="sec-label">Eat &amp; Drink</p>
+    <div class="tier-grid" role="list">
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/64208/pexels-photo-64208.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Rome street food">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Supplì Roma — Street Level</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Via di San Francesco a Ripa 137, Trastevere. The city's best supplì — fried rice balls with molten mozzarella that pulls in long strings when you bite in. Add a slice of pizza al taglio from Bonci nearby. Gelato from Fatamorgana (Via di Roma Libera) for dessert. Three stops, under €12, no table required.</p>
+          <span class="card-tag tier-street">🍡 Street Bites · €3–12</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/3498/pexels-photo-3498.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Rome trattoria dinner">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Da Enzo al 29 — Trastevere</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Via dei Vascellari 29. One of Rome's most honest neighbourhood trattorias — cacio e pepe made the old way, coda alla vaccinara (oxtail braised in chocolate and spice), carciofi alla Romana. Book ahead. The kind of dinner that makes you understand why people love this city.</p>
+          <span class="card-tag tier-mid">🪑 Local Favourite · €25–50</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/18932326/pexels-photo-18932326.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Rome fine dining">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Aroma — Colosseum View</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Palazzo Manfredi, Via Labicana 125. Michelin-starred Roman cuisine on a rooftop with the Colosseum a metre away, lit at night. The most dramatic dinner backdrop in Europe. Book the second or third evening when you've found your Roman legs. Reserve weeks ahead.</p>
+          <span class="card-tag tier-high">✨ Special Occasion · €100–200</span>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="sec-label">See &amp; Do</p>
+    <div class="card-grid" role="list">
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://images.pexels.com/photos/29319352/pexels-photo-29319352.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Colosseum">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Colosseum &amp; Roman Forum</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">One combined ticket, one morning. Walk the Via Sacra through the Forum toward the Arch of Titus — on the same stones every Roman triumph ever walked. Saturday Oct 17.</p>
+          <span class="card-tag">Ancient · Book Ahead</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://images.pexels.com/photos/2928046/pexels-photo-2928046.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Pantheon">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">The Pantheon</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Built in 125 AD. The oculus — a 9-metre hole open to the sky — has let in light and rain for 1,900 years. The most perfect room ever built.</p>
+          <span class="card-tag">Ancient · Small Fee</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://https://images.pexels.com/photos/29319274/pexels-photo-29319274.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Sistine Chapel">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Vatican &amp; Sistine Chapel</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Smaller than you expect, more overwhelming than you can prepare for. Book the first morning slot for Sunday Oct 18. Take time in the Maps Gallery first — it alone is worth the visit.</p>
+          <span class="card-tag">Art · Book Ahead</span>
+        </div>
+      </div>
+
+      <div class="card" role="listitem" tabindex="0" aria-pressed="false">
+        <img class="card-img" src="https://images.pexels.com/photos/2225442/pexels-photo-2225442.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Trevi Fountain">
+        <div class="card-body">
+          <div class="card-top"><span class="card-name">Trevi Fountain — early only</span><span class="check" aria-hidden="true">✓</span></div>
+          <p class="card-desc">Go before 7:30am. The square is quiet, the light is soft, and the fountain is exactly as magnificent as advertised. Throw the coin. Go for breakfast. Feel smug about your timing.</p>
+          <span class="card-tag">Landmark · Early Morning</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="dont-miss">
+      <p class="dm-label">Don't Miss</p>
+      <p>Climb the Gianicolo hill on Sunday morning. The view takes in the entire city — domes, umbrella pines, the Tiber bending south. A cannon fires at noon (it has since 1847). It costs nothing. Gelato nearby. Of course.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FOOTER ──────────────────────────────── -->
+<footer>
+  <span class="f-title">Greece &amp; Italy · October 2026</span>
+  <div class="f-dots">
+    <span class="f-dot-item"><span class="f-dot" style="background:var(--athens)"></span>Athens Oct 9–12</span>
+    <span class="f-dot-item"><span class="f-dot" style="background:var(--crete)"></span>Crete Oct 12–14</span>
+    <span class="f-dot-item"><span class="f-dot" style="background:var(--catania)"></span>Catania Oct 14–16</span>
+    <span class="f-dot-item"><span class="f-dot" style="background:var(--rome)"></span>Rome Oct 16–19</span>
+  </div>
+  <div class="f-names">
+    Anthony Estacio &nbsp;·&nbsp; Maria Liza Estacio<br>
+    Emelita Baldonado &nbsp;·&nbsp; Milagros Cruz
+  </div>
+</footer>
+
+<script>
+// Tap-to-mark toggle
+document.querySelectorAll('.card').forEach(function(card) {
+  function toggle() {
+    var on = card.classList.toggle('on');
+    card.setAttribute('aria-pressed', String(on));
+  }
+  card.addEventListener('click', toggle);
+  card.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+});
+
+// Highlight active city in nav while scrolling
+var sections = document.querySelectorAll('.city');
+var navLinks = document.querySelectorAll('.city-nav a');
+var io = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      var id = entry.target.id;
+      navLinks.forEach(function(a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.25 });
+sections.forEach(function(s) { io.observe(s); });
+</script>
+</body>
+</html>
